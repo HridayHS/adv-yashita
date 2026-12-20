@@ -4,7 +4,6 @@ export interface SiteData {
   designation: string;
   enrolmentNumber: string;
   enrolmentBody: string;
-  enrolmentYear: string;
 
   phone: string;
   whatsapp: string;
@@ -23,7 +22,6 @@ export const site: SiteData = {
   designation: "Advocate",
   enrolmentNumber: "D/6409/2026",
   enrolmentBody: "Bar Council of Delhi",
-  enrolmentYear: "2026",
   phone: "+919811131750",
   whatsapp: "919811131750",
   email: "yashitarajput47@gmail.com",
