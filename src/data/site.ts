@@ -11,7 +11,6 @@ export interface SiteData {
   instagram: string;
   areas: {
     civil: string;
-    family: string;
     commercial: string;
     documentation: string;
   };
@@ -28,7 +27,6 @@ export const site: SiteData = {
   instagram: "adv_yashita.rajput",
   areas: {
     civil: "Disputes, suits, and civil matters before trial and appellate courts.",
-    family: "Divorce, custody, maintenance, and domestic matters.",
     commercial: "Contract disputes, recovery, and commercial agreements.",
     documentation: "Drafting of agreements, affidavits, notices, and legal deeds.",
   },
