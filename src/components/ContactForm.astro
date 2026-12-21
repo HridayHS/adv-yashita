@@ -1,94 +1,112 @@
 ---
-// ContactForm — Netlify Forms with submit validation + URL-encoded body
-// NOTE: Netlify form notifications to her email must be enabled in the Netlify
-// dashboard (Forms → Form notifications). The form only works after deployment.
+// ContactForm — Netlify Forms. Form name and field names must stay stable
+// so existing form notifications keep working.
+import { site } from "../data/site";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+const whatsappText = encodeURIComponent("Hello, I found your website.");
+const inputClass =
+  "min-h-12 w-full border border-line bg-paper-raised px-4 py-3 text-[0.9375rem] text-ink placeholder:text-muted transition-colors focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink";
+const labelClass = "text-[0.8125rem] font-semibold tracking-wide text-ink";
+const errorClass = "hidden text-xs text-red-700";
 ---
-<section
-  id="contact"
-  aria-labelledby="contact-heading"
-  class="py-14 px-6 bg-surface border-t border-border"
->
-  <div class="mx-auto max-w-2xl">
-    <h2
-      id="contact-heading"
-      class="font-serif text-3xl font-semibold text-navy mb-2"
-    >
-      Send an inquiry
-    </h2>
-    <p class="font-sans text-muted text-sm mb-8">
-      Please do not include confidential details here.
-    </p>
+<section id="contact" aria-labelledby="contact-heading" class="scroll-mt-16">
+  <div class="mx-auto grid max-w-6xl gap-14 px-6 py-20 sm:px-10 sm:py-28 lg:grid-cols-[1fr_1.1fr]">
+    <div data-reveal>
+      <h2 id="contact-heading" class="eyebrow text-brass-deep">03 — Contact</h2>
+      <p class="mt-8 font-serif text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
+        Send an inquiry
+      </p>
+      <p class="mt-5 max-w-sm text-[0.9375rem] leading-relaxed text-ink-soft">
+        Please do not include confidential details here.
+      </p>
+      <ul role="list" class="mt-10 space-y-0 text-[0.9375rem]">
+        <li class="border-t border-line py-4">
+          <a href={`https://wa.me/${site.whatsapp}?text=${whatsappText}`} target="_blank" rel="noopener noreferrer" class="flex items-center justify-between font-medium underline-offset-4 hover:underline">
+            <span class="flex items-center gap-2.5"><WhatsAppIcon class="h-5 w-5 text-whatsapp" /> WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="border-t border-line py-4">
+          <a href={`tel:${site.phone}`} class="flex items-center justify-between font-medium underline-offset-4 hover:underline">
+            <span>Call · {site.phoneDisplay}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="border-t border-line py-4">
+          <a href={`mailto:${site.email}`} class="flex items-center justify-between font-medium underline-offset-4 hover:underline">
+            <span>Email</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="border-t border-b border-line py-4">
+          <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener noreferrer" class="flex items-center justify-between font-medium underline-offset-4 hover:underline">
+            <span>Instagram</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </div>
 
     <form
       name="contact"
       method="POST"
       data-netlify="true"
       netlify-honeypot="bot-field"
-      class="flex flex-col gap-5"
+      class="flex flex-col gap-6 self-start"
       novalidate
       id="contact-form"
+      data-reveal
+      style="--reveal-delay: 100ms"
     >
       <p class="hidden" aria-hidden="true">
         <label>Don't fill this: <input name="bot-field" /></label>
       </p>
       <input type="hidden" name="form-name" value="contact" />
 
-      <div class="flex flex-col gap-1">
-        <label for="cf-name" class="font-sans text-sm font-medium text-navy">
-          Your Name <span class="text-red-500" aria-hidden="true">*</span>
-        </label>
+      <div class="flex flex-col gap-2">
+        <label for="cf-name" class={labelClass}>Your name <span aria-hidden="true">*</span></label>
         <input
           type="text" id="cf-name" name="name" required autocomplete="name" maxlength="100"
           placeholder="Full name" aria-required="true" aria-describedby="name-error"
-          class="min-h-[44px] rounded-sm border border-border bg-white px-3 py-2 font-sans text-sm text-body placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy transition-colors"
+          class={inputClass}
         />
-        <span id="name-error" class="font-sans text-xs text-red-600 hidden" role="alert">
-          Please enter your name.
-        </span>
+        <span id="name-error" class={errorClass} role="alert">Please enter your name.</span>
       </div>
 
-      <div class="flex flex-col gap-1">
-        <label for="cf-phone" class="font-sans text-sm font-medium text-navy">
-          Phone Number <span class="text-red-500" aria-hidden="true">*</span>
-        </label>
+      <div class="flex flex-col gap-2">
+        <label for="cf-phone" class={labelClass}>Phone number <span aria-hidden="true">*</span></label>
         <input
           type="tel" id="cf-phone" name="phone" required autocomplete="tel"
           placeholder="+91 XXXXX XXXXX" aria-required="true" aria-describedby="phone-error"
-          class="min-h-[44px] rounded-sm border border-border bg-white px-3 py-2 font-sans text-sm text-body placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy transition-colors"
+          class={inputClass}
         />
-        <span id="phone-error" class="font-sans text-xs text-red-600 hidden" role="alert">
+        <span id="phone-error" class={errorClass} role="alert">
           Please enter a valid phone number (7–15 digits).
         </span>
       </div>
 
-      <div class="flex flex-col gap-1">
-        <label for="cf-message" class="font-sans text-sm font-medium text-navy">
-          Brief Description <span class="text-red-500" aria-hidden="true">*</span>
-        </label>
+      <div class="flex flex-col gap-2">
+        <label for="cf-message" class={labelClass}>Brief description <span aria-hidden="true">*</span></label>
         <textarea
-          id="cf-message" name="message" required rows="4" maxlength="1000"
+          id="cf-message" name="message" required rows="5" maxlength="1000"
           placeholder="Briefly describe your inquiry…"
           aria-required="true" aria-describedby="message-error"
-          class="rounded-sm border border-border bg-white px-3 py-2 font-sans text-sm text-body placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy transition-colors resize-none"
+          class={`${inputClass} resize-none`}
         ></textarea>
-        <span id="message-error" class="font-sans text-xs text-red-600 hidden" role="alert">
-          Please describe your inquiry.
-        </span>
+        <span id="message-error" class={errorClass} role="alert">Please describe your inquiry.</span>
       </div>
 
       <button
         type="submit"
-        class="min-h-[48px] rounded-md bg-navy hover:bg-navy-light active:scale-[0.98] transition-colors duration-150 font-sans font-semibold text-white text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        class="inline-flex min-h-12 items-center justify-center bg-ink px-8 text-sm font-semibold text-paper transition-colors hover:bg-night focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass disabled:opacity-60 sm:self-start"
       >
         Send inquiry
       </button>
 
-      <p id="form-status" class="font-sans text-sm text-center text-muted hidden" aria-live="polite"></p>
+      <p id="form-status" class="hidden text-sm" aria-live="polite"></p>
     </form>
   </div>
 </section>
-
-<!--SCRIPT_PLACEHOLDER-->
 
 <script>
   const form = document.getElementById("contact-form") as HTMLFormElement | null;
@@ -162,10 +180,10 @@
 
       form.reset();
       status.textContent = "Inquiry sent.";
-      status.className = "font-sans text-sm text-center text-green-700";
+      status.className = "text-sm text-green-800";
     } catch {
       status.textContent = "Could not send. Please try WhatsApp or call directly.";
-      status.className = "font-sans text-sm text-center text-red-600";
+      status.className = "text-sm text-red-700";
     } finally {
       btn.disabled = false;
       btn.textContent = "Send inquiry";
@@ -173,4 +191,3 @@
     }
   });
 </script>
-

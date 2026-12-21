@@ -1,0 +1,28 @@
+---
+import { site } from "../data/site";
+---
+<section id="practice" aria-labelledby="practice-heading" class="scroll-mt-16 border-t border-line">
+  <div class="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-28">
+    <div class="flex items-baseline justify-between" data-reveal>
+      <h2 id="practice-heading" class="eyebrow text-brass-deep">01 — Areas of Practice</h2>
+      <span class="hidden text-sm text-muted sm:inline">Delhi</span>
+    </div>
+    <ul role="list" class="mt-12">
+      {site.areas.map((area, i) => (
+        <li
+          class="group grid gap-2 border-t border-line py-10 transition-colors last:border-b sm:grid-cols-[5rem_1fr_1fr] sm:items-baseline sm:gap-8"
+          data-reveal
+          style={`--reveal-delay: ${i * 80}ms`}
+        >
+          <span class="font-serif text-lg text-brass-deep">0{i + 1}</span>
+          <h3 class="font-serif text-4xl font-medium tracking-tight transition-transform duration-300 group-hover:translate-x-2 sm:text-5xl">
+            {area.title}
+          </h3>
+          <p class="max-w-sm text-[0.9375rem] leading-relaxed text-ink-soft sm:justify-self-end">
+            {area.description}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

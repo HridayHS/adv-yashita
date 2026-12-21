@@ -3,26 +3,19 @@
 @import "tailwindcss";
 
 @theme {
-  /* Color tokens — OKLCH for perceptual uniformity */
-  --color-surface:        oklch(0.97 0.005 80);
-  --color-surface-raised: oklch(0.94 0.008 80);
-  --color-border:         oklch(0.88 0.008 80);
-  --color-navy:           oklch(0.24 0.06 265);
-  --color-navy-light:     oklch(0.32 0.06 265);
-  --color-gold:           oklch(0.70 0.11 78);
-  --color-gold-light:     oklch(0.88 0.07 78);
-  --color-body:           oklch(0.18 0.01 265);
-  --color-muted:          oklch(0.48 0.015 265);
-  --color-whatsapp:       oklch(0.60 0.18 148);
-  --color-whatsapp-dark:  oklch(0.48 0.18 148);
+  --color-paper: oklch(0.965 0.008 85);
+  --color-paper-raised: oklch(0.99 0.004 85);
+  --color-ink: oklch(0.19 0.012 265);
+  --color-ink-soft: oklch(0.38 0.012 265);
+  --color-muted: oklch(0.5 0.01 265);
+  --color-line: oklch(0.85 0.01 85);
+  --color-brass: oklch(0.62 0.1 78);
+  --color-brass-deep: oklch(0.48 0.09 72);
+  --color-night: oklch(0.155 0.02 265);
+  --color-whatsapp: oklch(0.52 0.15 150);
 
-  /* Typography */
-  --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans:  'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
-
-  /* Radii — two values only */
-  --radius-sm: 6px;
-  --radius-md: 12px;
+  --font-serif: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -30,27 +23,43 @@
 
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-surface);
-    color: var(--color-body);
+    background: var(--color-paper);
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
   }
 
   body { margin: 0; }
 
-  /* Skip to content link for keyboard navigation */
+  ::selection { background: var(--color-ink); color: var(--color-paper); }
+
   .skip-link {
     position: absolute;
-    top: -40px;
-    left: 0;
-    background: var(--color-navy);
-    color: white;
-    padding: 8px 16px;
+    top: -48px;
+    left: 16px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 10px 18px;
+    font-size: 14px;
     text-decoration: none;
     z-index: 100;
+    transition: top 160ms ease;
   }
-  .skip-link:focus {
-    top: 0;
+  .skip-link:focus { top: 12px; }
+
+  /* Scroll reveal — content is visible by default. JS adds .reveal-ready
+     to <html> first, so no-JS and reduced-motion never hide anything. */
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -59,5 +68,14 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+    .reveal-ready [data-reveal] { opacity: 1; transform: none; }
   }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
 }

@@ -1,0 +1,47 @@
+---
+import { site } from "../data/site";
+const mapsQuery = encodeURIComponent(
+  "603 Gopal Heights Netaji Subhash Place Pitampura New Delhi 110034",
+);
+---
+<section id="chamber" aria-labelledby="chamber-heading" class="scroll-mt-16 bg-night text-paper">
+  <div class="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-28">
+    <h2 id="chamber-heading" class="eyebrow text-brass" data-reveal>02 — Chamber</h2>
+    <div class="mt-12 grid gap-14 sm:grid-cols-2">
+      <div data-reveal>
+        <p class="font-serif text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
+          Netaji Subhash<br />Place, Pitampura
+        </p>
+        <address class="mt-8 text-[0.9375rem] not-italic leading-relaxed text-paper/70">
+          {site.chamber.map((line) => <span class="block">{line}</span>)}
+        </address>
+        <a
+          href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 inline-flex min-h-11 items-center border border-paper/30 px-5 text-sm font-semibold transition-colors hover:border-paper hover:bg-paper hover:text-night focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+        >
+          View on map
+        </a>
+      </div>
+      <dl class="self-end" data-reveal style="--reveal-delay: 100ms">
+        <div class="flex items-baseline justify-between gap-6 border-t border-paper/15 py-5">
+          <dt class="text-sm text-paper/60">Enrolment</dt>
+          <dd class="text-right font-medium">{site.enrolmentNumber}</dd>
+        </div>
+        <div class="flex items-baseline justify-between gap-6 border-t border-paper/15 py-5">
+          <dt class="text-sm text-paper/60">Bar Council</dt>
+          <dd class="text-right font-medium">Delhi</dd>
+        </div>
+        <div class="flex items-baseline justify-between gap-6 border-t border-b border-paper/15 py-5">
+          <dt class="text-sm text-paper/60">Telephone</dt>
+          <dd class="text-right">
+            <a href={`tel:${site.phone}`} class="font-medium underline-offset-4 hover:underline">
+              {site.phoneDisplay}
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

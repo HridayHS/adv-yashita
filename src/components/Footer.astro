@@ -2,11 +2,24 @@
 import { site } from "../data/site";
 const year = new Date().getFullYear();
 ---
-<footer class="bg-navy text-white/60 py-10 px-6 border-t border-gold">
-  <div class="mx-auto max-w-2xl flex flex-col items-center gap-3 text-center font-sans text-xs leading-relaxed">
-    <p class="font-serif text-base font-normal text-white">{site.name} — {site.designation}</p>
-    {site.enrolmentNumber && <p class="text-white/70">Enrolment: {site.enrolmentNumber}</p>}
-    <p class="max-w-md">In accordance with the rules of the Bar Council of India, this website is for information only and is not advertising or solicitation. Sending a message does not create an advocate-client relationship.</p>
-    <p class="mt-1 text-white/50">&copy; {year} {site.name}. All rights reserved.</p>
+<footer class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-6 py-14 sm:px-10">
+    <div class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+      <div>
+        <p class="font-serif text-3xl font-medium tracking-tight">{site.name}</p>
+        <p class="mt-2 text-sm text-muted">
+          {site.designation} · Enrolment {site.enrolmentNumber} · {site.enrolmentBody}
+        </p>
+      </div>
+      <p class="max-w-md text-xs leading-relaxed text-muted">
+        In accordance with the rules of the Bar Council of India, this website
+        is for information only and is not advertising or solicitation. The information given here is true. Sending a
+        message does not create an advocate-client relationship.
+      </p>
+    </div>
+    <div class="mt-12 flex flex-col gap-2 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:justify-between">
+      <p>© {year} {site.name}</p>
+      <p>advyashita.in</p>
+    </div>
   </div>
 </footer>
